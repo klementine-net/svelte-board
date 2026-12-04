@@ -1,0 +1,32 @@
+{
+	"name": "svelte-board-workspace",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "svelte-board, a kanban board for Svelte, with its example app, in one pnpm workspace.",
+	"packageManager": "pnpm@11.0.5",
+	"engines": {
+		"node": ">=24.13.0"
+	},
+	"scripts": {
+		"dev": "pnpm --filter @klementine/svelte-board build && pnpm --parallel --filter @klementine/svelte-board --filter svelte-board-example-kanban dev",
+		"check": "pnpm --filter @klementine/svelte-board build && pnpm -r run check",
+		"test": "pnpm -r run test",
+		"test:browser": "pnpm --filter @klementine/svelte-board build && pnpm -r --workspace-concurrency=1 run test:browser",
+		"lint": "pnpm --filter @klementine/svelte-board build && prettier --check . '!packages' '!examples' && pnpm -r run lint",
+		"format": "pnpm --filter @klementine/svelte-board build && prettier --write . '!packages' '!examples' && pnpm -r run format",
+		"build": "pnpm -r run build"
+	},
+	"devDependencies": {
+		"@eslint/compat": "^2.1.1",
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.12.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-svelte": "^3.23.1",
+		"globals": "^17.13.0",
+		"prettier": "^3.9.10",
+		"prettier-plugin-svelte": "^4.1.1",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.71.1"
+	}
+}

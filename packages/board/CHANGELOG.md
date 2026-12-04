@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0
+
+The first version.
+
+- The engine (`@klementine/svelte-board/core`): columns and cards as records in a store, a
+  `Board` that changes them, an `Editor` with a method for everything a person does (carry a
+  card by pointer or by keys, fold, add, remove, undo), kinds of cards as plugins, a board as a
+  file, errors with codes.
+- The Svelte layer (`@klementine/svelte-board`): `Kanban`, the views of the built-in kinds
+  (`task`), the words a screen reader is told (`labels`), and `board.css`.

@@ -1,0 +1,377 @@
+/*
+ * svelte-board's styles: import them once, wherever the app's styles are.
+ *   @import '@klementine/svelte-board/board.css';
+ * Plain CSS, no framework. Everything is a kb-* class, and what the board takes from the page
+ * around it is a handful of custom properties on .kb-root (below): set them to fit your app.
+ * The defaults are declared under :where(), with no weight, so an app's rule wins wherever it
+ * stands. The board is light, dark with <Kanban scheme="dark">, and follows the system with
+ * "auto".
+ */
+
+:where(.kb-root) {
+	/* Light or dark: a colour below is written once with both values, and these two pick one
+	   (the empty one lets its value through). `scheme` on Kanban switches them. */
+	--kb-light: initial;
+	--kb-dark: ;
+
+	/* What the board takes from the page around it. A column is a recess in the ground; a card
+	   is a surface in it; only what is carried gets a shadow. */
+	--kb-column: var(--kb-light, #efece5) var(--kb-dark, #24221e);
+	--kb-card: var(--kb-light, #ffffff) var(--kb-dark, #322f2a);
+	--kb-ink: var(--kb-light, #24231d) var(--kb-dark, #f2efe7);
+	--kb-ink-2: var(--kb-light, #5f5b52) var(--kb-dark, #b9b3a6);
+	--kb-ink-3: var(--kb-light, #8b877d) var(--kb-dark, #8f897d);
+	--kb-line: var(--kb-light, rgb(36 35 29 / 0.12)) var(--kb-dark, rgb(255 248 235 / 0.12));
+	--kb-hover: var(--kb-light, rgb(36 35 29 / 0.07)) var(--kb-dark, rgb(255 248 235 / 0.09));
+	/* The one accent: the card in hand and the place it would land. */
+	--kb-accent: var(--kb-ink);
+	--kb-focus: var(--kb-accent);
+	--kb-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 10px 28px rgb(0 0 0 / 0.16);
+
+	--kb-column-width: 300px;
+	--kb-gap: 12px;
+	--kb-card-gap: 8px;
+	--kb-radius: 12px;
+	--kb-card-radius: 8px;
+	--kb-font: inherit;
+
+	/* Motion: short, and only where it says what happened to a card. */
+	--kb-dur-quick: 140ms;
+	--kb-dur-base: 220ms;
+	--kb-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kb-root[data-scheme='dark'] {
+	--kb-light: ;
+	--kb-dark: initial;
+}
+@media (prefers-color-scheme: dark) {
+	.kb-root[data-scheme='auto'] {
+		--kb-light: ;
+		--kb-dark: initial;
+	}
+}
+
+.kb-root {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	color: var(--kb-ink);
+	font-family: var(--kb-font);
+}
+.kb-root *,
+.kb-root *::before {
+	box-sizing: border-box;
+}
+.kb-root[data-carrying='pointer'] {
+	cursor: grabbing;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+/* What scrolls sideways, and the row of columns in it. */
+.kb-viewport {
+	width: 100%;
+	height: 100%;
+	overflow: auto hidden;
+	scrollbar-width: thin;
+	scrollbar-color: var(--kb-ink-3) transparent;
+}
+.kb-track {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--kb-gap);
+	width: max-content;
+	height: 100%;
+	margin-inline: auto;
+	padding: 4px var(--kb-gap) 16px;
+}
+
+/* A board without a column: the app's words, in the middle. */
+.kb-none {
+	display: grid;
+	place-items: center;
+	height: 100%;
+	padding: 24px;
+	color: var(--kb-ink-2);
+	text-align: center;
+}
+.kb-none:empty,
+.kb-none + .kb-track {
+	display: none;
+}
+
+/* An open column: grows with its cards up to the board's height, then its body scrolls. */
+.kb-column {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	width: var(--kb-column-width);
+	max-height: 100%;
+	padding: 6px 8px 8px;
+	border-radius: var(--kb-radius);
+	background: var(--kb-column);
+	transition: box-shadow var(--kb-dur-quick) var(--kb-ease-settle);
+}
+.kb-column[data-drop],
+.kb-pill[data-drop] {
+	box-shadow: inset 0 0 0 1.5px var(--kb-ink-3);
+}
+.kb-column-head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 4px 2px 0 10px;
+}
+.kb-column-name {
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.25;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.kb-count {
+	flex: none;
+	color: var(--kb-ink-3);
+	font-size: 0.875rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.kb-fold {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	margin-inline-start: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--kb-ink-2);
+	cursor: pointer;
+	transition: background-color var(--kb-dur-quick) var(--kb-ease-settle);
+}
+.kb-fold:hover {
+	background: var(--kb-hover);
+	color: var(--kb-ink);
+}
+.kb-fold svg,
+.kb-task-tick svg {
+	width: 16px;
+	height: 16px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.kb-column-body {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--kb-card-gap);
+	min-height: 0;
+	margin-inline: -4px;
+	/* Half a gap and the line above the first card and below the last: the scroller clips. */
+	padding: calc(var(--kb-card-gap) / 2 + 2px) 4px;
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--kb-ink-3) transparent;
+}
+.kb-empty {
+	margin: 0;
+	padding: 4px 10px 10px;
+	color: var(--kb-ink-3);
+	font-size: 0.9375rem;
+}
+
+/* A folded column: a standing pill, its count on top and its name set top to bottom. */
+.kb-pill {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	width: 52px;
+	min-height: 132px;
+	max-height: 100%;
+	padding: 14px 0 18px;
+	border: 0;
+	border-radius: 26px;
+	background: var(--kb-column);
+	color: var(--kb-ink);
+	font: inherit;
+	cursor: pointer;
+	transition:
+		box-shadow var(--kb-dur-quick) var(--kb-ease-settle),
+		scale var(--kb-dur-quick) var(--kb-ease-settle);
+}
+.kb-pill:hover {
+	box-shadow: inset 0 0 0 1.5px var(--kb-line);
+}
+.kb-pill:active {
+	scale: 0.97;
+}
+.kb-pill-name {
+	overflow: hidden;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+	writing-mode: vertical-rl;
+}
+
+/* A card. Flat in its column; only the one that is carried is lifted. */
+.kb-card {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px;
+	border-radius: var(--kb-card-radius);
+	background: var(--kb-card);
+	box-shadow: 0 0 0 1px var(--kb-line);
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	cursor: grab;
+	touch-action: manipulation;
+	-webkit-touch-callout: none;
+	transition:
+		opacity var(--kb-dur-quick) var(--kb-ease-settle),
+		box-shadow var(--kb-dur-quick) var(--kb-ease-settle);
+}
+.kb-card-title {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.kb-card[data-state='dragging'] {
+	opacity: 0.35;
+}
+.kb-card[data-state='landing'] {
+	opacity: 0;
+	transition: none;
+}
+.kb-card[data-state='lifted'] {
+	z-index: 1;
+	box-shadow:
+		0 0 0 1.5px var(--kb-accent),
+		var(--kb-shadow);
+}
+.kb-card[data-tone='done'] .kb-card-title {
+	color: var(--kb-ink-3);
+}
+
+/* Where the carried card would land: a line before a card, or after a column's last one. It
+   lies in the gap between two cards and takes no room, so nothing moves when it shows. */
+.kb-card[data-insert]::before {
+	content: '';
+	position: absolute;
+	inset-inline: 2px;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--kb-accent);
+	pointer-events: none;
+}
+.kb-card[data-insert='before']::before {
+	top: calc(var(--kb-card-gap) / -2 - 1px);
+}
+.kb-card[data-insert='after']::before {
+	bottom: calc(var(--kb-card-gap) / -2 - 1px);
+}
+
+/* The copy of a card under the pointer. */
+.kb-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	overflow: clip;
+	pointer-events: none;
+}
+.kb-ghost {
+	position: absolute;
+	margin: 0;
+	box-shadow: var(--kb-shadow);
+	pointer-events: none;
+	transition:
+		scale var(--kb-dur-quick) var(--kb-ease-settle),
+		rotate var(--kb-dur-quick) var(--kb-ease-settle);
+}
+.kb-ghost[data-lifted] {
+	scale: 1.03;
+	rotate: -1.5deg;
+}
+
+/* A task's tick: a round checkbox, 24px drawn and 44px to touch. */
+.kb-task-tick {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	margin: -1px 0;
+	padding: 0;
+	border: 1.5px solid var(--kb-ink-3);
+	border-radius: 50%;
+	background: none;
+	color: transparent;
+	cursor: pointer;
+	transition:
+		background-color var(--kb-dur-quick) var(--kb-ease-settle),
+		border-color var(--kb-dur-quick) var(--kb-ease-settle);
+}
+.kb-task-tick::after {
+	content: '';
+	position: absolute;
+	inset: -11px;
+}
+.kb-task-tick[aria-checked='true'] {
+	border-color: var(--kb-ink);
+	background: var(--kb-ink);
+	color: var(--kb-card);
+}
+
+.kb-card:focus-visible,
+.kb-pill:focus-visible,
+.kb-fold:focus-visible,
+.kb-task-tick:focus-visible {
+	outline: 2px solid var(--kb-focus);
+	outline-offset: 2px;
+}
+.kb-card:focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* Read, not seen. */
+.kb-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kb-root {
+		--kb-dur-quick: 0ms;
+		--kb-dur-base: 0ms;
+	}
+	.kb-ghost[data-lifted] {
+		scale: 1;
+		rotate: 0deg;
+	}
+}

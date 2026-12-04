@@ -1,0 +1,8 @@
+# svelte-board and the example app built on it.
+packages:
+  - 'packages/*'
+  - 'examples/*'
+
+# pnpm 11 refuses dependency build scripts unless they are listed here.
+allowBuilds:
+  esbuild: true

@@ -1,0 +1,78 @@
+@import '@klementine/svelte-board/board.css';
+
+html,
+body,
+#app {
+	height: 100%;
+	margin: 0;
+}
+body {
+	background: light-dark(#f7f5f0, #1b1916);
+	color: light-dark(#24231d, #f2efe7);
+	color-scheme: light dark;
+	font-family: system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* The page: a bar of the app's own controls, and the board in the room that is left. */
+.plan {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+.plan-bar {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+}
+.plan-bar h1 {
+	margin: 0 auto 0 0;
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+.plan-note {
+	margin: 0;
+	padding: 0 16px 8px;
+	color: light-dark(#5f5b52, #b9b3a6);
+	font-size: 0.875rem;
+}
+.plan-board {
+	flex: 1;
+	min-height: 0;
+}
+
+/* The controls are the app's, not the library's: plain buttons and one field. */
+.plan button,
+.plan input {
+	font: inherit;
+}
+.plan-button {
+	min-height: 36px;
+	padding: 0 12px;
+	border: 1px solid light-dark(rgb(36 35 29 / 0.18), rgb(255 248 235 / 0.2));
+	border-radius: 18px;
+	background: light-dark(#fff, #322f2a);
+	color: inherit;
+	cursor: pointer;
+}
+.plan-button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.plan-add {
+	display: flex;
+	flex: none;
+	gap: 6px;
+	padding: 6px 2px 0;
+}
+.plan-add input {
+	flex: 1;
+	min-width: 0;
+	min-height: 36px;
+	padding: 0 10px;
+	border: 1px solid light-dark(rgb(36 35 29 / 0.18), rgb(255 248 235 / 0.2));
+	border-radius: 8px;
+	background: light-dark(#fff, #322f2a);
+}
