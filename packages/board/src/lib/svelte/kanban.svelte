@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { onDestroy, tick, untrack, type Snippet } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
+	// The board follows the engine's signals through this. It is imported here too, not only by
+	// the package's entry: a bundler drops the entry's import when an app is built, and the
+	// board would then be drawn once and never again.
+	import './reactive.ts';
 	import type { BoardEvent, ColumnRecord, Editor, KindCard, Place } from '../core.ts';
 	import CardView from './card-view.svelte';
 	import { Drag } from './kanban/drag.ts';

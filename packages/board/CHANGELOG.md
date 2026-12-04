@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+- Fixed: in an app built for production the board was drawn once and never again. A card that
+  was moved, added or ticked stayed where it was on screen, although the editor had changed.
+  While developing it worked. The bundler dropped the import that ties the engine's signals to
+  Svelte, because only the package's entry had it; the `Kanban` component imports it now, as
+  the canvas of svelte-draw and the grid of svelte-sheet do, and a test holds that.
+
 ## 0.1.1
 
 - Fixed: the board could not be rendered on a server. A page that a SvelteKit app renders

@@ -1,6 +1,6 @@
 {
 	"name": "@klementine/svelte-board",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"type": "module",
 	"license": "MIT",
 	"description": "A kanban board for Svelte: a plain TypeScript engine (columns and cards as records in a store, an editor with a method for every move, undo) and a Svelte layer that draws it. Kinds of cards are plugins.",
