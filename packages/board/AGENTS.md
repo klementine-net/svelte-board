@@ -40,4 +40,8 @@ Read README.md first (the two layers, the five ideas, what is not built).
   the Svelte layer, plus the whole engine by `export * from './core.ts'`. A built-in plugin
   that has a view must be exported from `index.ts` by name, or the engine's plugin of the same
   name shows through the star; `tests/browser/kanban.test.ts` checks that.
-- Checks: `pnpm --filter @klementine/svelte-board check`, `test`, `test:browser`, `lint`.
+- **It renders on a server.** Nothing in the Svelte layer touches `window` or `document` while
+  a component is made or taken down, only in what a pointer or a key starts;
+  `tests/ssr/render.test.ts` holds that.
+- Checks: `pnpm --filter @klementine/svelte-board check`, `test`, `test:ssr`, `test:browser`,
+  `lint`.

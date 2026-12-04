@@ -12,6 +12,7 @@
 		"dev": "pnpm --filter @klementine/svelte-board build && pnpm --parallel --filter @klementine/svelte-board --filter svelte-board-example-kanban dev",
 		"check": "pnpm --filter @klementine/svelte-board build && pnpm -r run check",
 		"test": "pnpm -r run test",
+		"test:ssr": "pnpm --filter @klementine/svelte-board test:ssr",
 		"test:browser": "pnpm --filter @klementine/svelte-board build && pnpm -r --workspace-concurrency=1 run test:browser",
 		"lint": "pnpm --filter @klementine/svelte-board build && prettier --check . '!packages' '!examples' && pnpm -r run lint",
 		"format": "pnpm --filter @klementine/svelte-board build && prettier --write . '!packages' '!examples' && pnpm -r run format",

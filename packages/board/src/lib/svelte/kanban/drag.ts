@@ -122,7 +122,10 @@ export class Drag {
 	}
 
 	#release() {
-		if (this.#pending?.timer) clearTimeout(this.#pending.timer);
+		// Nothing was pressed, so nothing is listening. This is also every call on a server, where
+		// the component is taken down after it was rendered and there is no window.
+		if (!this.#pending) return;
+		if (this.#pending.timer) clearTimeout(this.#pending.timer);
 		this.#pending = null;
 		window.removeEventListener('pointermove', this.#move);
 		window.removeEventListener('pointerup', this.#up);

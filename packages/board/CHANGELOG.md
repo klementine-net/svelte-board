@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed: the board could not be rendered on a server. A page that a SvelteKit app renders
+  before it reaches the browser stopped with `window is not defined`. It renders now, with its
+  columns and cards in the HTML, and a test under Node holds that (`pnpm test:ssr`).
+
 ## 0.1.0
 
 The first version.

@@ -23,8 +23,8 @@ README.md, then `packages/board/AGENTS.md`.
 - **Everything installs from npm.** No dependency on anything private or outside this
   repository (`file:` paths, sibling checkouts): a bare clone must install, build and test.
 - **Checks:** `pnpm check`, `pnpm test`, `pnpm lint` at the root (Node 24, pnpm 11); each
-  builds the package first. `pnpm test:browser` runs the Svelte layer in the Chrome installed
-  on the machine. Where Node and pnpm are installed through asdf, call them by the absolute
+  builds the package first. `pnpm test:ssr` renders the board under Node, as a server does, and
+  `pnpm test:browser` runs the Svelte layer in the Chrome installed on the machine. Where Node and pnpm are installed through asdf, call them by the absolute
   path of the install: the shims fail outside an interactive shell.
 - **This repository is in the Klementine organization** (`klementine-net/svelte-board`), MIT
   licensed, and meant to be public: no local paths or anything private in code, docs or commit
