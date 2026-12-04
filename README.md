@@ -4,6 +4,8 @@ A kanban board for Svelte: columns side by side, cards in them, a column folded 
 A card is moved with a mouse, a finger or the keys, to any place in any column, and every move
 can be undone. Kinds of cards are plugins.
 
+![The svelte-board demo: a folded Later pill and three columns, To do, Doing and Done. A card is being dragged from To do into Done; a line shows where it would land, and its column is ringed](docs/static/board.png)
+
 > **Early development.** The board works, and it is young. Its API will change between
 > releases without notice, and parts of it are little tested. Pin the version you install, and
 > check [what is not built](#what-is-not-built) before you rely on it.

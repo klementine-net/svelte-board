@@ -1,0 +1,25 @@
+/*
+ * A board set into a page. Its colours are the site's: the page's recess for a column, its
+ * layer for a card, its ink. Only the line around it is added.
+ */
+.live-board {
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	box-shadow: 0 0 0 1px var(--line-strong);
+}
+.live-board .kb-root {
+	--kb-column: var(--recess);
+	--kb-card: var(--layer);
+	--kb-ink: var(--ink);
+	--kb-ink-2: var(--ink2);
+	--kb-ink-3: var(--ink3);
+	--kb-line: var(--line);
+	--kb-font: var(--font-sans);
+	--kb-column-width: 15rem;
+}
+.live-board .kb-track {
+	padding-top: 12px;
+}
+.live-board-none {
+	color: var(--ink2);
+}

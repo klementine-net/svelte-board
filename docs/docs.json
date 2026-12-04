@@ -1,0 +1,98 @@
+{
+	"$schema": "https://docs.klementine.net/schema/docs.schema.json",
+	"standard": 1,
+	"name": "svelte-board",
+	"tagline": "A kanban board for Svelte.",
+	"description": "A kanban board for Svelte: columns, cards, a column folded into a pill, and a card moved by mouse, by touch or with the keys, with undo. The engine is plain TypeScript, the board a Svelte layer on top, and every column and card is a record to save and sync.",
+	"package": "@klementine/svelte-board",
+	"repository": "https://github.com/klementine-net/svelte-board",
+	"license": "MIT",
+	"icon": "static/favicon.svg",
+	"notice": {
+		"title": "Early development",
+		"text": "svelte-board works, and it is young. Its API will change between releases without notice, and parts of it are little tested: it has tests in Node and in Chrome, and it has not been through daily use, another browser, a real phone or a screen reader. Pin the version you install, and check [what is built](docs/features/) before you rely on a part of it."
+	},
+	"home": {
+		"lead": "Columns, cards, a column folded into a pill. A card moves by mouse, by touch or with the keys, and every move can be undone. A plain TypeScript engine with a Svelte board on top, and every card is a record you can save and sync.",
+		"start": "start",
+		"example": "examples/home.svelte",
+		"caption": "This board is the library itself, running in the page. Nothing you move here is kept.",
+		"sections": "home.md"
+	},
+	"navigation": [
+		{
+			"title": "Start",
+			"pages": [
+				{
+					"path": "",
+					"title": "Introduction",
+					"summary": "What svelte-board is, what it can do, and where it stands."
+				},
+				{
+					"path": "start",
+					"title": "Getting started",
+					"summary": "From installing it to a board on your own page, and where its controls come from."
+				}
+			]
+		},
+		{
+			"title": "Guides",
+			"pages": [
+				{
+					"path": "concepts",
+					"title": "How it is built",
+					"summary": "The two layers and the five ideas everything else rests on."
+				},
+				{
+					"path": "scripting",
+					"title": "Driving the editor",
+					"summary": "Everything a person does on the board, done from code."
+				},
+				{
+					"path": "rules",
+					"title": "Rules and kinds of cards",
+					"summary": "Refusing a move, and a card that is more than its title."
+				},
+				{
+					"path": "saving",
+					"title": "Saving and syncing",
+					"summary": "Keeping a board, a board as a file, and other people in the same board."
+				},
+				{
+					"path": "styling",
+					"title": "Look, words and controls",
+					"summary": "The board's colours, the words it says, and controls of your own around it."
+				}
+			]
+		},
+		{
+			"title": "Reference",
+			"pages": [
+				{
+					"path": "reference",
+					"title": "API",
+					"summary": "The editor's and the board's methods, and the component, read from the source."
+				},
+				{
+					"path": "features",
+					"title": "What is built",
+					"summary": "Every feature: built, partly built or missing.",
+					"from": "FEATURES.md"
+				}
+			]
+		}
+	],
+	"api": [
+		{
+			"id": "Editor",
+			"class": "Editor",
+			"file": "packages/board/src/lib/core/editor.ts",
+			"sections": true,
+			"firstSection": "State"
+		},
+		{ "id": "Board", "class": "Board", "file": "packages/board/src/lib/core/model.ts" },
+		{ "id": "components", "components": true, "file": "packages/board/src/lib/index.ts" }
+	],
+	"demo": { "app": "examples/kanban" },
+	"dependencies": ["@klementine/svelte-draw"]
+}
