@@ -42,6 +42,12 @@ body {
 	flex: 1;
 	min-height: 0;
 }
+/* A column is as tall as its cards: never less than room for three, never more than this
+   (or the board's height), and past that its cards scroll. */
+.plan-board .kb-root {
+	--kb-column-min-height: 240px;
+	--kb-column-max-height: 640px;
+}
 
 /* The controls are the app's, not the library's: plain buttons and one field. */
 .plan button,

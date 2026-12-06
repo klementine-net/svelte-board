@@ -304,6 +304,34 @@ test('with less motion asked for, a column folds at once', async () => {
 	}
 });
 
+test('a column is as tall as its cards, between the least and the most height set', async () => {
+	const { editor, el, column } = await plan();
+	el('.kb-root').style.setProperty('--kb-column-min-height', '200px');
+	el('.kb-root').style.setProperty('--kb-column-max-height', '300px');
+	await wait(20);
+	// Doing has one card: it keeps the least height, and the room is its body's.
+	expect(column('doing').getBoundingClientRect().height).toBe(200);
+	const body = column('doing').querySelector<HTMLElement>('.kb-column-body')!;
+	expect(body.getBoundingClientRect().bottom).toBeGreaterThan(
+		column('doing').querySelector('[data-kb-card]')!.getBoundingClientRect().bottom + 40
+	);
+	// To do grows with its cards up to the most, then its cards scroll.
+	const short = column('todo').getBoundingClientRect().height;
+	for (let i = 0; i < 12; i++) editor.addCard({ column: 'column:todo', title: `more ${i}` });
+	await wait(20);
+	expect(column('todo').getBoundingClientRect().height).toBeGreaterThan(short);
+	expect(column('todo').getBoundingClientRect().height).toBe(300);
+	const cards = column('todo').querySelector<HTMLElement>('.kb-column-body')!;
+	expect(cards.scrollHeight).toBeGreaterThan(cards.clientHeight);
+	// Folded at its most, it still narrows into its pill and leaves nothing behind.
+	const slot = el('[data-kb-slot="column:todo"]');
+	column('todo').querySelector<HTMLElement>('.kb-fold')!.click();
+	await wait(500);
+	expect(slot.getBoundingClientRect().width).toBe(52);
+	expect(slot.getBoundingClientRect().height).toBeLessThan(300);
+	expect(slot.querySelector('.kb-fold-copy')).toBeNull();
+});
+
 test('a card put down in a folded column leaves the keys on its pill', async () => {
 	const { editor, card, column, key } = await plan();
 	card('d').focus();

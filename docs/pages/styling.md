@@ -14,11 +14,18 @@ it stands.
 	--kb-line: rgb(28 37 48 / 0.12); /* a card's edge */
 	--kb-accent: #1c2530; /* the card in hand, and the line where it would land */
 	--kb-column-width: 280px;
+	--kb-column-min-height: 240px; /* an open column: no shorter than this */
+	--kb-column-max-height: 640px; /* and no taller (nor than the board): then its cards scroll */
 	--kb-radius: 12px;
 	--kb-card-radius: 8px;
 	--kb-font: inherit;
 }
 ```
+
+An open column is as tall as its cards. `--kb-column-min-height` keeps room in one that has
+few or none (the room is a place to drop a card), and `--kb-column-max-height` stops it
+growing, after which its cards scroll. Without them a column starts at its cards' height and
+stops at the board's.
 
 A column is a recess in the page and a card a surface in it. Nothing has a shadow but the card
 that is carried. There is one accent, and it marks one thing: the card in hand and where it
