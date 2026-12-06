@@ -91,7 +91,8 @@
 	const focus = $derived(editor.focus.get());
 	/** The others, by the card they are on, in the order the app gave them. */
 	const peersOn = $derived.by(() => {
-		const on: Record<string, Peer[]> = {};
+		// No prototype: a card id the app got wrong (`constructor`) is just a card not drawn.
+		const on: Record<string, Peer[]> = Object.create(null);
 		for (const peer of editor.peers.get()) (on[peer.card] ??= []).push(peer);
 		return on;
 	});

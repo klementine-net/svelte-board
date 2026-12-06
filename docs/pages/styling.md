@@ -41,6 +41,19 @@ as `data-kind`:
 }
 ```
 
+## The others on the board
+
+Someone else on a card (`editor.peers`) is drawn in the colour your app gives them: a ring
+(`.kb-peers`) and a flag with their name (`.kb-peer-name`), on the properties `--kb-peer` and
+`--kb-peer-wash`, set from each peer. The flag fades after a moment, at once under reduced
+motion, and stays while `writing` is true:
+
+```css
+.kb-peer-name {
+	font-weight: 600;
+}
+```
+
 ## Motion
 
 Two durations and one curve, as properties: `--kb-dur-quick` (140ms), `--kb-dur-base` (220ms)

@@ -12,7 +12,7 @@ Read README.md first (the two layers, the five ideas, what is not built).
   when a press becomes a drag, the copy under the pointer, the place beneath it, scrolling near
   an edge, where the focus goes.
 - **State is signals, not runes.** What changes on the editor is an `Atom` (`focus`,
-  `carrying`, `said`), written whole, never mutated. `svelte/reactive.ts` hooks the reads into
+  `carrying`, `said`, `peers`), written whole, never mutated. `svelte/reactive.ts` hooks the reads into
   Svelte. Inside the editor, a method that acts uses `.peek()`. What is read from the board
   follows one signal, the board's version.
 - **Erasable TypeScript only** in the core (no enums, no parameter properties): the tests run
@@ -25,7 +25,7 @@ Read README.md first (the two layers, the five ideas, what is not built).
   nothing before the drop.
 - **Contracts, never renamed once released:** the error codes (`core/errors.ts`), the record
   shapes and their ids (`column:…`, `card:…`), `BOARD_VERSION`, the board file's shape, the
-  `BoardEvent` types.
+  `BoardEvent` types, the `Peer` shape.
 - **A new kind of card is a plugin**, also inside this package: a `CardUtil` in `cards/`, a
   view in `svelte/`, both named by a plugin in `svelte/plugin.ts` and exported from both
   entries. Do not special-case a kind in the editor, the board or the component.
@@ -33,7 +33,9 @@ Read README.md first (the two layers, the five ideas, what is not built).
   properties on `.kb-root` (`--kb-column`, `--kb-ink`, …) with defaults under
   `:where(.kb-root)`. No Tailwind class and no design system in this package. Flat: only the
   card that is carried gets a shadow. One accent (`--kb-accent`): the card in hand and the
-  place it would land.
+  place it would land. Other people are drawn in their own colours, which the app gives in
+  `editor.peers` (`--kb-peer`, `--kb-peer-wash` on `.kb-peers` and `.kb-peer-name`), never in
+  the accent.
 - **The board says its own words from `labels`** (`svelte/labels.ts`), English by default;
   column names and card titles are the app's data. No other copy in the package.
 - **Two entries.** `src/lib/core.ts` is the engine alone; `src/lib/index.ts` is the main one:

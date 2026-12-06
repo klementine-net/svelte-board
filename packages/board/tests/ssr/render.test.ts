@@ -34,7 +34,8 @@ test('the others are drawn on their cards: a ring, a flag each; one on no card i
 	editor.peers.set([
 		{ id: 'ada', card: card.id, color: '#2e9455', label: 'Ada is writing', writing: true },
 		{ id: 'bo', card: card.id, color: '#7a4fd6', wash: 'var(--violet-wash)', label: 'Bo' },
-		{ id: 'cy', card: 'card:gone', color: '#c2410c', label: 'Cy' }
+		{ id: 'cy', card: 'card:gone', color: '#c2410c', label: 'Cy' },
+		{ id: 'di', card: 'constructor', color: '#0e7490', label: 'Di' }
 	]);
 
 	const { body } = render(Kanban, { props: { editor, label: 'Plan' } });
@@ -43,4 +44,5 @@ test('the others are drawn on their cards: a ring, a flag each; one on no card i
 	expect(body).toMatch(/data-writing="true" style="--kb-peer: #2e9455;">Ada is writing</);
 	expect(body).toMatch(/--kb-peer-wash: var\(--violet-wash\);">Bo</);
 	expect(body).not.toContain('Cy');
+	expect(body).not.toContain('Di');
 });
