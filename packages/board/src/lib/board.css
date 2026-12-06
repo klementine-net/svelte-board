@@ -274,6 +274,53 @@
 	color: var(--kb-ink-3);
 }
 
+/* Someone else on a card: a ring in their colour (--kb-peer), and their name on a flag that
+   hangs in the card's top right corner, inside it, where no scroller clips it. It fades a
+   moment after they move and stays while they type. Several on one card: the first one's
+   ring, a flag each. */
+.kb-peers {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	justify-content: flex-end;
+	align-items: flex-start;
+	gap: 2px;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 2px var(--kb-peer);
+	pointer-events: none;
+}
+.kb-peer-name {
+	padding: 0 6px;
+	border-radius: 0 0 6px 6px;
+	background: var(--kb-peer-wash, color-mix(in oklab, var(--kb-peer) 16%, var(--kb-card)));
+	color: var(--kb-peer);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.5;
+	white-space: nowrap;
+	animation: kb-peer-name 4.6s ease-in forwards;
+}
+.kb-peer-name:last-child {
+	border-top-right-radius: var(--kb-card-radius);
+}
+.kb-peer-name[data-writing] {
+	animation: none;
+}
+@keyframes kb-peer-name {
+	0%,
+	87% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.kb-peer-name {
+		animation-timing-function: steps(1, end);
+	}
+}
+
 /* Where the carried card would land: a line before a card, or after a column's last one. It
    lies in the gap between two cards and takes no room, so nothing moves when it shows. */
 .kb-card[data-insert]::before {

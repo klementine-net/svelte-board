@@ -51,8 +51,24 @@ moves in different places do not touch each other's records. Two cards given the
 the same moment still order the same on every screen (by index, then by id), and the next move
 between them numbers that column afresh.
 
-What is not here: a server, a connection, a way to settle two people changing the same card's
-title (the last write wins, as you send it), and where the others are on the board.
+What is not here: a server, a connection, and a way to settle two people changing the same
+card's title (the last write wins, as you send it).
+
+## The others on the board
+
+Where other people are is your app's to know, from its own presence messages. Tell the editor,
+and the board rings each one's card in their colour, with their name on a flag:
+
+```ts
+socket.on('presence', (people) =>
+	editor.peers.set(people.map((p) => ({ id: p.id, card: p.card, color: p.color, label: p.name })))
+);
+```
+
+The flag fades a moment after they move; `writing: true` keeps it while they type on the card.
+`wash` sets the flag's ground when a mix of `color` is not what you want. Someone on a card in a
+folded column, or on a card that is not there, is not drawn. Sending where this person is
+(`editor.focus`) to the others is the app's as well.
 
 ## An agent, a script, a server
 

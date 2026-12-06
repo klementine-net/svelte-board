@@ -64,5 +64,6 @@ export {
 	type DrawnCard,
 	type DropOutcome,
 	type EditorOptions,
-	type KeyInfo
+	type KeyInfo,
+	type Peer
 } from './core/editor.ts';

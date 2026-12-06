@@ -80,6 +80,16 @@ What is carried, and what was last said about it, are signals on the editor (`ca
 `said`, `focus`): `.get()` in a template is reactive. `Kanban` puts `said` into words for a
 screen reader, from `labels`; pass your own for another language.
 
+Where other people are is your app's to know (its presence, over its own connection). Tell the
+editor, and the board rings each one's card in their colour, with their name on a flag:
+
+```ts
+editor.peers.set([{ id: 'ada', card: 'card:write', color: '#2e9455', label: 'Ada' }]);
+```
+
+The flag fades a moment after they move; `writing: true` keeps it while they type. `wash` sets
+the flag's ground when a mix of `color` is not what you want.
+
 ## A kind of card
 
 ```ts
@@ -120,9 +130,9 @@ log.
   purpose: a board is columns and cards.
 - Dragging a column to reorder it on screen (`editor.moveColumn` does it from code).
 - Motion when a column folds or opens, and when the other cards make room.
-- Several cards carried at once, and anything shared live: the store announces every change
-  for a sync to listen to, but no sync is here.
-- A documentation site.
+- Several cards carried at once, and a sync: the store announces every change for one to
+  listen to, and `editor.peers` draws where the others are, but no server or connection is
+  here.
 
 ## Credits
 

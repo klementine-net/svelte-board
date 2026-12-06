@@ -47,7 +47,7 @@ was checked.
 | Undo and redo      | Yes    | One step per thing a person does. Ctrl or ⌘ with Z on a card; a button is the app's.                                                         |
 | Saving             | Partly | A board as data (`toFile`, `load`, checked on the way in) and a listener on every change. Where it is kept is the app's.                     |
 | Syncing            | Partly | Every change is a diff with its source, and what arrives is put in as `remote`. No server, no connection, no merge of one card's two titles. |
-| Other people shown | No     | Nothing shows where someone else is, or which card they carry.                                                                               |
+| Other people shown | Yes    | `editor.peers`: each one's card ringed in their colour, their name on a flag. Where they are is the app's to know.                           |
 | Without Svelte     | Yes    | The engine, editor included, runs in Node: `@klementine/svelte-board/core`.                                                                  |
 | Light and dark     | Yes    | `scheme`: light, dark, or as the system is set. Colours are custom properties.                                                               |
 | Other languages    | Yes    | The board's own words are one object (`labels`), English by default.                                                                         |

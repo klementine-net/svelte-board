@@ -72,6 +72,7 @@ util and never names a kind, so the built-in `task` is written the way a kind of
 ## Signals
 
 What changes on the editor is a signal: `focus` (the card that has the keys), `carrying`, `said`
-(the last thing that happened to a carried card). `.get()` reads and is reactive in a Svelte
+(the last thing that happened to a carried card), `peers` (the others on the board, as the app
+tells it). `.get()` reads and is reactive in a Svelte
 template, `.peek()` reads without tracking, `.listen()` calls you after a change. The lists
 (`editor.board.columns()`, `editor.board.cards(column)`) follow one signal, the board's version.

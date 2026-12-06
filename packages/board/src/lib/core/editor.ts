@@ -10,7 +10,7 @@
  * until the drop, and a drop is one undo step. Each step of it is announced in `said`, for a
  * renderer to put into words.
  *
- * What changes is held in signals (`focus`, `carrying`, `said`): `.get()` reads and is reactive
+ * What changes is held in signals (`focus`, `carrying`, `said`, `peers`): `.get()` reads and is reactive
  * where a renderer tracks reads, `.peek()` reads without tracking, `.set()` writes.
  *
  * Kinds of cards come with plugins (card-util.ts): the editor keeps one util per kind and asks
@@ -85,6 +85,25 @@ export type DrawnCard = {
 	tone?: string;
 };
 
+/**
+ * Someone else on the board: the card they are on. Where the others are is the app's to know
+ * (its presence, over its own connection): it sets `editor.peers`.
+ */
+export type Peer = {
+	/** Who: the same for one person as long as they are here. */
+	id: string;
+	/** The card they are on. */
+	card: string;
+	/** Their colour, as CSS (`#2e9455`, `var(--my-green)`): the ring, the flag's words. */
+	color: string;
+	/** The ground of their flag, as CSS. A light mix of `color` when left out. */
+	wash?: string;
+	/** What their flag says: their name, or that they are writing. */
+	label: string;
+	/** True while they type on their card: the flag stays instead of fading. */
+	writing?: boolean;
+};
+
 /** A board as it is saved: its records, and the version of their shape. */
 export type DocumentFile = { version: number; records: BoardRecord[] };
 
@@ -121,6 +140,8 @@ export class Editor {
 	readonly carrying = atom<Carry | null>(null);
 	/** The last thing that happened to a carried card. */
 	readonly said = atom<BoardEvent | null>(null);
+	/** The others on the board, as the app tells it. Written whole, never mutated. */
+	readonly peers = atom<readonly Peer[]>([]);
 
 	#utils = new Map<string, AnyUtil>();
 	#allow: EditorOptions['allow'];

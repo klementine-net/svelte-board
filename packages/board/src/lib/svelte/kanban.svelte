@@ -5,7 +5,7 @@
 	// the package's entry: a bundler drops the entry's import when an app is built, and the
 	// board would then be drawn once and never again.
 	import './reactive.ts';
-	import type { BoardEvent, ColumnRecord, Editor, KindCard, Place } from '../core.ts';
+	import type { BoardEvent, ColumnRecord, Editor, KindCard, Peer, Place } from '../core.ts';
 	import CardView from './card-view.svelte';
 	import { Drag } from './kanban/drag.ts';
 	import { defaultLabels, type KanbanLabels } from './labels.ts';
@@ -22,6 +22,11 @@
 	 * scroll near their edges. With the keys: one card is the tab stop, the arrows move between
 	 * cards, Space or Enter picks one up, the arrows choose its place, Space or Enter puts it
 	 * down, Escape puts it back; every step is said in a polite live region, in `labels`' words.
+	 *
+	 * The others on the board (`editor.peers`) show where they are in their colour: their card
+	 * ringed, their name on a flag in its corner that shows when they move and fades after a
+	 * moment (it stays while they type there). Someone on a card in a folded column, or on no
+	 * card there is, is not drawn.
 	 *
 	 * Give it a height (it fills its parent): an open column grows to it, then scrolls its cards.
 	 * `label` names the board. `footer` draws under a column's cards: the place for an app's
@@ -84,6 +89,12 @@
 	const columns = $derived(editor.board.columns());
 	const carry = $derived(editor.carrying.get());
 	const focus = $derived(editor.focus.get());
+	/** The others, by the card they are on, in the order the app gave them. */
+	const peersOn = $derived.by(() => {
+		const on: Record<string, Peer[]> = {};
+		for (const peer of editor.peers.get()) (on[peer.card] ??= []).push(peer);
+		return on;
+	});
 	/** The one card Tab reaches: the one that has the keys, else the first there is. */
 	const stop = $derived.by(() => {
 		if (focus) return focus;
@@ -243,6 +254,7 @@
 							{#each cards as drawn, at (drawn.card.id)}
 								{@const card = drawn.card}
 								{@const View = drawn.kind === undefined ? undefined : views[drawn.kind]}
+								{@const peers = peersOn[card.id]}
 								<!--
 									A focusable group: the keys are the keyboard's way to move a card, so it
 									needs a tab stop of its own although "group" is not an interactive role.
@@ -272,6 +284,23 @@
 										/>
 									{:else}
 										<CardView {card} />
+									{/if}
+									{#if peers}
+										<!-- Ringed in the first one's colour; each has a flag. -->
+										<div class="kb-peers" style:--kb-peer={peers[0].color} aria-hidden="true">
+											{#each peers as peer (peer.id)}
+												{#key peer.label}
+													<span
+														class="kb-peer-name"
+														style:--kb-peer={peer.color}
+														style:--kb-peer-wash={peer.wash}
+														data-writing={peer.writing || undefined}
+													>
+														{peer.label}
+													</span>
+												{/key}
+											{/each}
+										</div>
 									{/if}
 								</div>
 							{:else}

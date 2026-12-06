@@ -11,6 +11,7 @@ import {
 	Editor,
 	type BoardEvent,
 	type BoardPlugin,
+	type Peer,
 	type Place
 } from '../src/lib/core.ts';
 import { press, small, titles } from './helpers.ts';
@@ -178,4 +179,16 @@ test('a board is saved and read back; what is no board is refused', () => {
 		editor.board.snapshot(),
 		'a refused file changes nothing'
 	);
+});
+
+test('the others on the board are a signal the app sets, written whole', () => {
+	const editor = new Editor({ board: small() });
+	const told: (readonly Peer[])[] = [];
+	editor.peers.listen(() => told.push(editor.peers.peek()));
+	assert.deepEqual(editor.peers.peek(), []);
+	const ada: Peer = { id: 'ada', card: 'card:a', color: '#2e9455', label: 'Ada' };
+	editor.peers.set([ada]);
+	assert.deepEqual(told, [[ada]]);
+	// Not a change to the board: nothing to undo.
+	assert.equal(editor.history.canUndo.peek(), false);
 });
