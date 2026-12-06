@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0
+## 0.2.0 (2026-12-06)
 
 The others on the board: where other people are, drawn on the cards they are on.
 
@@ -12,7 +12,7 @@ The others on the board: where other people are, drawn on the cards they are on.
   connection. The look is `.kb-peers` and `.kb-peer-name` on `--kb-peer` and `--kb-peer-wash`.
 - Nothing changes for an app on 0.1.2.
 
-## 0.1.2
+## 0.1.2 (2026-12-04)
 
 - Fixed: in an app built for production the board was drawn once and never again. A card that
   was moved, added or ticked stayed where it was on screen, although the editor had changed.
@@ -20,13 +20,13 @@ The others on the board: where other people are, drawn on the cards they are on.
   Svelte, because only the package's entry had it; the `Kanban` component imports it now, as
   the canvas of svelte-draw and the grid of svelte-sheet do, and a test holds that.
 
-## 0.1.1
+## 0.1.1 (2026-12-04)
 
 - Fixed: the board could not be rendered on a server. A page that a SvelteKit app renders
   before it reaches the browser stopped with `window is not defined`. It renders now, with its
   columns and cards in the HTML, and a test under Node holds that (`pnpm test:ssr`).
 
-## 0.1.0
+## 0.1.0 (2026-12-04)
 
 The first version.
 
