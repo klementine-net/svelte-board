@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- New: folding a column is animated. It narrows into its pill, and a pill that opens widens
+  back into the column, in `--kb-dur-base` on `--kb-ease-settle`; the columns beside it come
+  along, and what it showed fades out as what it shows now fades in. A fold or an open in the
+  middle of one turns back from where the column stands. However it was folded (a click, the
+  keys, a script, someone else on the board), it looks the same; with less motion asked for,
+  it changes at once.
+- Changed: each column and pill now sits in a place of its own in the row, `.kb-slot`. A rule
+  that styled a column or a pill as a child of `.kb-track` (`.kb-track > .kb-column`) needs
+  `.kb-track > .kb-slot > .kb-column` now.
+
 ## 0.2.0 (2026-12-06)
 
 The others on the board: where other people are, drawn on the cards they are on.

@@ -8,6 +8,7 @@
 
 import { tick } from 'svelte';
 import type { Editor, Place } from '../../core.ts';
+import { ms, reduced, settle } from './motion.ts';
 
 /** A press that starts on one of these inside a card is that control's, not a drag. */
 const OWN_PRESS =
@@ -41,16 +42,6 @@ export type DragOptions = {
 	/** The card whose copy is flying to it: the renderer hides it until the copy lands. */
 	landing: (card: string | null) => void;
 };
-
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** A duration the stylesheet names (`--kb-dur-base`), in ms. */
-function ms(node: Element, name: string, fallback: number): number {
-	const raw = getComputedStyle(node).getPropertyValue(name).trim();
-	const n = parseFloat(raw);
-	if (!Number.isFinite(n)) return fallback;
-	return raw.endsWith('ms') ? n : n * 1000;
-}
 
 export class Drag {
 	#options: DragOptions;
@@ -341,7 +332,7 @@ export class Drag {
 					rotate: '0deg',
 					opacity: '0'
 				};
-		const easing = style.getPropertyValue('--kb-ease-settle').trim() || 'ease-out';
+		const easing = settle(ghost);
 		const duration = ms(ghost, '--kb-dur-base', 220);
 		await ghost
 			.animate([from, to], { duration, easing, fill: 'forwards' })

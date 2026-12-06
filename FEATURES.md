@@ -28,17 +28,17 @@ was checked.
 
 ## Moving a card
 
-| Feature                        | Board  | What is there, what is missing                                                                                                                            |
-| ------------------------------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| With a mouse                   | Yes    | A press becomes a drag after 5px. A copy follows the pointer, a line shows where the card would land, the column it is over is ringed.                    |
-| With a finger                  | Partly | The card lifts after a still press of 350ms; moving sooner scrolls. Checked with touch events sent by a test, not on a phone.                             |
-| With the keys                  | Yes    | Space or Enter picks a card up, the arrows choose its place (across columns too, folded ones included), Space or Enter puts it down, Escape puts it back. |
-| Scrolling while carrying       | Yes    | The board and a column scroll near their edges under a pointer; carried with the keys, the landing place is brought into view.                            |
-| Escape, and letting go nowhere | Yes    | The card goes back to where it was and nothing is written.                                                                                                |
-| A press on a control in a card | Yes    | A button, a link or a field in a card takes the press; it does not start a drag.                                                                          |
-| Several cards at once          | No     |                                                                                                                                                           |
-| Dragging a column              | No     | `editor.moveColumn` moves one from code; there is nothing to drag.                                                                                        |
-| Motion                         | Partly | The dropped card's copy flies to where the card now stands. The other cards do not slide to make room, and folding is not animated.                       |
+| Feature                        | Board  | What is there, what is missing                                                                                                                                                                                    |
+| ------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| With a mouse                   | Yes    | A press becomes a drag after 5px. A copy follows the pointer, a line shows where the card would land, the column it is over is ringed.                                                                            |
+| With a finger                  | Partly | The card lifts after a still press of 350ms; moving sooner scrolls. Checked with touch events sent by a test, not on a phone.                                                                                     |
+| With the keys                  | Yes    | Space or Enter picks a card up, the arrows choose its place (across columns too, folded ones included), Space or Enter puts it down, Escape puts it back.                                                         |
+| Scrolling while carrying       | Yes    | The board and a column scroll near their edges under a pointer; carried with the keys, the landing place is brought into view.                                                                                    |
+| Escape, and letting go nowhere | Yes    | The card goes back to where it was and nothing is written.                                                                                                                                                        |
+| A press on a control in a card | Yes    | A button, a link or a field in a card takes the press; it does not start a drag.                                                                                                                                  |
+| Several cards at once          | No     |                                                                                                                                                                                                                   |
+| Dragging a column              | No     | `editor.moveColumn` moves one from code; there is nothing to drag.                                                                                                                                                |
+| Motion                         | Partly | The dropped card's copy flies to where the card now stands, and a column narrows into its pill as it folds and widens as it opens, the columns beside it coming along. The other cards do not slide to make room. |
 
 ## Around the board
 

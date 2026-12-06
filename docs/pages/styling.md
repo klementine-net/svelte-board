@@ -57,8 +57,10 @@ motion, and stays while `writing` is true:
 ## Motion
 
 Two durations and one curve, as properties: `--kb-dur-quick` (140ms), `--kb-dur-base` (220ms)
-and `--kb-ease-settle`. A card that is let go flies to where it now stands; everything else
-changes at once. Under reduced motion nothing flies and nothing tilts.
+and `--kb-ease-settle`. A card that is let go flies to where it now stands. A column that folds
+narrows into its pill, and one that opens widens out of it, in `--kb-dur-base`: the columns
+beside it come along, what it showed fades out and what it shows now fades in. Everything
+else changes at once. Under reduced motion nothing flies, nothing tilts and a column folds at once.
 
 ## The words the board says
 

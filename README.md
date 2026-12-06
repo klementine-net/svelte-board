@@ -129,7 +129,7 @@ log.
 - Limits as a setting: a limit is the app's `allow`. A column has no groups inside it, on
   purpose: a board is columns and cards.
 - Dragging a column to reorder it on screen (`editor.moveColumn` does it from code).
-- Motion when a column folds or opens, and when the other cards make room.
+- Motion when the other cards make room for a card.
 - Several cards carried at once, and a sync: the store announces every change for one to
   listen to, and `editor.peers` draws where the others are, but no server or connection is
   here.

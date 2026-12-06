@@ -104,10 +104,33 @@
 	display: none;
 }
 
+/* A column's place in the row: the open column, or its pill. While one folds or opens, the
+   place changes from the one size to the other (the columns beside it come along) and clips what
+   is in it, and a copy of what it showed fades out over it (kanban/fold.ts). */
+.kb-slot {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	min-height: 0;
+	max-height: 100%;
+}
+.kb-slot[data-kb-folding] {
+	overflow: clip;
+	background: var(--kb-column);
+}
+.kb-fold-copy {
+	position: absolute;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+}
+
 /* An open column: grows with its cards up to the board's height, then its body scrolls. */
 .kb-column {
 	display: flex;
-	flex: none;
+	flex: 0 1 auto;
+	min-height: 0;
 	flex-direction: column;
 	width: var(--kb-column-width);
 	max-height: 100%;
@@ -198,7 +221,7 @@
 /* A folded column: a standing pill, its count on top and its name set top to bottom. */
 .kb-pill {
 	display: flex;
-	flex: none;
+	flex: 0 1 auto;
 	flex-direction: column;
 	align-items: center;
 	gap: 10px;

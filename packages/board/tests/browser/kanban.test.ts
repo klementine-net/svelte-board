@@ -241,6 +241,69 @@ test('folding hands the focus to the pill, and opening to the fold button', asyn
 	expect(document.activeElement).toBe(column('todo').querySelector('.kb-fold'));
 });
 
+test('a column narrows into its pill as it folds, and the columns beside it come along', async () => {
+	const { el, column } = await plan();
+	el('.kb-root').style.setProperty('--kb-dur-base', '400ms');
+	const slot = el('[data-kb-slot="column:todo"]');
+	const doing = el('[data-kb-slot="column:doing"]');
+	const before = doing.getBoundingClientRect().left;
+	column('todo').querySelector<HTMLElement>('.kb-fold')!.click();
+	await wait(60);
+	// Halfway: the place is between the column and the pill, and Doing is on its way left.
+	expect(slot.dataset.kbFolding).toBe('');
+	const width = slot.getBoundingClientRect().width;
+	expect(width).toBeLessThan(120);
+	expect(width).toBeGreaterThan(52);
+	const midway = doing.getBoundingClientRect().left;
+	expect(midway).toBeLessThan(before);
+	// What it showed fades out as a copy that nothing can reach or find as a column or a card.
+	const copy = slot.querySelector<HTMLElement>('.kb-fold-copy')!;
+	expect(copy.inert).toBe(true);
+	expect(copy.querySelector('[data-kb-card], [id]')).toBeNull();
+	expect(el('.kb-root').querySelectorAll('[data-kb-column="column:todo"]')).toHaveLength(1);
+	// The pill is there from the start, with the keys.
+	expect(document.activeElement).toBe(column('todo'));
+	await wait(500);
+	expect(slot.getBoundingClientRect().width).toBe(52);
+	// Doing came along: halfway it was between where it stood and where it stands now.
+	expect(doing.getBoundingClientRect().left).toBeLessThan(midway);
+	expect(slot.dataset.kbFolding).toBeUndefined();
+	expect(slot.querySelector('.kb-fold-copy')).toBeNull();
+});
+
+test('opened again halfway through folding, a column turns back from where it stands', async () => {
+	const { el, column } = await plan();
+	el('.kb-root').style.setProperty('--kb-dur-base', '400ms');
+	const slot = el('[data-kb-slot="column:todo"]');
+	column('todo').querySelector<HTMLElement>('.kb-fold')!.click();
+	await wait(100);
+	const halfway = slot.getBoundingClientRect().width;
+	column('todo').click();
+	await wait(20);
+	expect(Math.abs(slot.getBoundingClientRect().width - halfway)).toBeLessThan(16);
+	await wait(600);
+	expect(slot.getBoundingClientRect().width).toBe(120);
+	expect([...slot.children].map((child) => child.tagName)).toEqual(['SECTION']);
+	expect(slot.dataset.kbFolding).toBeUndefined();
+});
+
+test('with less motion asked for, a column folds at once', async () => {
+	const real = window.matchMedia;
+	window.matchMedia = (query: string) =>
+		({ ...real.call(window, query), matches: query.includes('reduce') }) as MediaQueryList;
+	try {
+		const { el, column } = await plan();
+		const slot = el('[data-kb-slot="column:todo"]');
+		column('todo').querySelector<HTMLElement>('.kb-fold')!.click();
+		await wait(20);
+		expect(slot.getBoundingClientRect().width).toBe(52);
+		expect(slot.dataset.kbFolding).toBeUndefined();
+		expect(slot.querySelector('.kb-fold-copy')).toBeNull();
+	} finally {
+		window.matchMedia = real;
+	}
+});
+
 test('a card put down in a folded column leaves the keys on its pill', async () => {
 	const { editor, card, column, key } = await plan();
 	card('d').focus();

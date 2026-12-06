@@ -8,6 +8,7 @@
 	import type { BoardEvent, ColumnRecord, Editor, KindCard, Peer, Place } from '../core.ts';
 	import CardView from './card-view.svelte';
 	import { Drag } from './kanban/drag.ts';
+	import { Fold } from './kanban/fold.ts';
 	import { defaultLabels, type KanbanLabels } from './labels.ts';
 	import { defaultPlugins, type BoardSveltePlugin, type CardView as KindView } from './plugin.ts';
 
@@ -27,6 +28,10 @@
 	 * ringed, their name on a flag in its corner that shows when they move and fades after a
 	 * moment (it stays while they type there). Someone on a card in a folded column, or on no
 	 * card there is, is not drawn.
+	 *
+	 * A column that folds narrows into its pill, and the columns beside it come along; a pill
+	 * that opens widens back into the column. Whatever folded it, a click or a script or someone
+	 * else, it looks the same, and with less motion asked for it changes at once.
 	 *
 	 * Give it a height (it fills its parent): an open column grows to it, then scrolls its cards.
 	 * `label` names the board. `footer` draws under a column's cards: the place for an app's
@@ -73,7 +78,11 @@
 		viewport: () => viewport,
 		landing: (card) => (landing = card)
 	});
-	onDestroy(() => drag.destroy());
+	const motion = new Fold({ root: () => root });
+	onDestroy(() => {
+		drag.destroy();
+		motion.destroy();
+	});
 
 	/**
 	 * What the editor's plugins bring for the screen: a view for each kind. The library's own
@@ -87,6 +96,11 @@
 		return all;
 	});
 	const columns = $derived(editor.board.columns());
+	// A column folded or opened: measured before the board is drawn anew, moved once it is.
+	$effect.pre(() => {
+		const changes = motion.before(columns);
+		if (changes.length) tick().then(() => motion.after(changes));
+	});
 	const carry = $derived(editor.carrying.get());
 	const focus = $derived(editor.focus.get());
 	/** The others, by the card they are on, in the order the app gave them. */
@@ -218,99 +232,104 @@
 			{#each columns as column (column.id)}
 				{@const cards = editor.drawn(column.id)}
 				{@const over = carry?.to?.column === column.id}
-				{#if column.folded}
-					<button
-						type="button"
-						class="kb-pill"
-						data-kb-column={column.id}
-						data-drop={over || undefined}
-						aria-expanded="false"
-						aria-label={labels.open(column.name, cards.length)}
-						onclick={() => open(column.id)}
-					>
-						<span class="kb-count">{cards.length}</span>
-						<span class="kb-pill-name">{column.name}</span>
-					</button>
-				{:else}
-					<section
-						class="kb-column"
-						data-kb-column={column.id}
-						data-drop={over || undefined}
-						aria-labelledby="{uid}-{column.id}"
-					>
-						<header class="kb-column-head">
-							<h2 class="kb-column-name" id="{uid}-{column.id}">{column.name}</h2>
+				<!-- The column's place in the row: the column, or its pill. -->
+				<div class="kb-slot" data-kb-slot={column.id}>
+					{#if column.folded}
+						<button
+							type="button"
+							class="kb-pill"
+							data-kb-column={column.id}
+							data-drop={over || undefined}
+							aria-expanded="false"
+							aria-label={labels.open(column.name, cards.length)}
+							onclick={() => open(column.id)}
+						>
 							<span class="kb-count">{cards.length}</span>
-							<button
-								type="button"
-								class="kb-fold"
-								aria-expanded="true"
-								aria-label={labels.fold(column.name)}
-								onclick={() => fold(column.id)}
-							>
-								<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" /></svg>
-							</button>
-						</header>
-						<div class="kb-column-body">
-							{#each cards as drawn, at (drawn.card.id)}
-								{@const card = drawn.card}
-								{@const View = drawn.kind === undefined ? undefined : views[drawn.kind]}
-								{@const peers = peersOn[card.id]}
-								<!--
+							<span class="kb-pill-name">{column.name}</span>
+						</button>
+					{:else}
+						<section
+							class="kb-column"
+							data-kb-column={column.id}
+							data-drop={over || undefined}
+							aria-labelledby="{uid}-{column.id}"
+						>
+							<header class="kb-column-head">
+								<h2 class="kb-column-name" id="{uid}-{column.id}">{column.name}</h2>
+								<span class="kb-count">{cards.length}</span>
+								<button
+									type="button"
+									class="kb-fold"
+									aria-expanded="true"
+									aria-label={labels.fold(column.name)}
+									onclick={() => fold(column.id)}
+								>
+									<svg viewBox="0 0 16 16" aria-hidden="true">
+										<path d="M10 3.5L5.5 8l4.5 4.5" />
+									</svg>
+								</button>
+							</header>
+							<div class="kb-column-body">
+								{#each cards as drawn, at (drawn.card.id)}
+									{@const card = drawn.card}
+									{@const View = drawn.kind === undefined ? undefined : views[drawn.kind]}
+									{@const peers = peersOn[card.id]}
+									<!--
 									A focusable group: the keys are the keyboard's way to move a card, so it
 									needs a tab stop of its own although "group" is not an interactive role.
 								-->
-								<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-								<div
-									class="kb-card"
-									data-kb-card={card.id}
-									data-kind={drawn.kind}
-									data-tone={drawn.tone}
-									data-state={stateOf(card.id)}
-									data-insert={insertAt(over, card.id, at === cards.length - 1)}
-									role="group"
-									aria-label={card.title}
-									aria-describedby="{uid}-keys"
-									tabindex={stop === card.id ? 0 : -1}
-									{@attach drag.holdTouch}
-									onpointerdown={(event) => drag.down(event, card.id)}
-									{onkeydown}
-									onfocusin={() => editor.focus.set(card.id)}
-									onfocusout={(event) => onfocusout(event, card.id)}
-								>
-									{#if View}
-										<View
-											card={{ ...card, kind: drawn.kind, props: drawn.props } as KindCard}
-											{editor}
-										/>
-									{:else}
-										<CardView {card} />
-									{/if}
-									{#if peers}
-										<!-- Ringed in the first one's colour; each has a flag. -->
-										<div class="kb-peers" style:--kb-peer={peers[0].color} aria-hidden="true">
-											{#each peers as peer (peer.id)}
-												{#key peer.label}
-													<span
-														class="kb-peer-name"
-														style:--kb-peer={peer.color}
-														style:--kb-peer-wash={peer.wash}
-														data-writing={peer.writing || undefined}
-													>
-														{peer.label}
-													</span>
-												{/key}
-											{/each}
-										</div>
-									{/if}
-								</div>
-							{:else}
-								<p class="kb-empty">{labels.empty}</p>
-							{/each}
-						</div>
-						{@render footer?.(column)}
-					</section>
-				{/if}
+									<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+									<div
+										class="kb-card"
+										data-kb-card={card.id}
+										data-kind={drawn.kind}
+										data-tone={drawn.tone}
+										data-state={stateOf(card.id)}
+										data-insert={insertAt(over, card.id, at === cards.length - 1)}
+										role="group"
+										aria-label={card.title}
+										aria-describedby="{uid}-keys"
+										tabindex={stop === card.id ? 0 : -1}
+										{@attach drag.holdTouch}
+										onpointerdown={(event) => drag.down(event, card.id)}
+										{onkeydown}
+										onfocusin={() => editor.focus.set(card.id)}
+										onfocusout={(event) => onfocusout(event, card.id)}
+									>
+										{#if View}
+											<View
+												card={{ ...card, kind: drawn.kind, props: drawn.props } as KindCard}
+												{editor}
+											/>
+										{:else}
+											<CardView {card} />
+										{/if}
+										{#if peers}
+											<!-- Ringed in the first one's colour; each has a flag. -->
+											<div class="kb-peers" style:--kb-peer={peers[0].color} aria-hidden="true">
+												{#each peers as peer (peer.id)}
+													{#key peer.label}
+														<span
+															class="kb-peer-name"
+															style:--kb-peer={peer.color}
+															style:--kb-peer-wash={peer.wash}
+															data-writing={peer.writing || undefined}
+														>
+															{peer.label}
+														</span>
+													{/key}
+												{/each}
+											</div>
+										{/if}
+									</div>
+								{:else}
+									<p class="kb-empty">{labels.empty}</p>
+								{/each}
+							</div>
+							{@render footer?.(column)}
+						</section>
+					{/if}
+				</div>
 			{/each}
 		</div>
 	</div>
