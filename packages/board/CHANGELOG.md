@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+The others on the board: where other people are, drawn on the cards they are on.
+
+- New: `editor.peers`, a signal the app sets with the people on the board, each on a card
+  (`Peer`: `id`, `card`, `color`, `label`, and `wash` and `writing` where wanted). `Kanban`
+  rings each one's card in their colour and puts their name on a flag in its corner, which
+  fades after a moment and stays while they type. Someone on a card in a folded column, or on a
+  card that is not there, is not drawn. Where the others are is the app's to know, over its own
+  connection. The look is `.kb-peers` and `.kb-peer-name` on `--kb-peer` and `--kb-peer-wash`.
+- Nothing changes for an app on 0.1.2.
+
 ## 0.1.2
 
 - Fixed: in an app built for production the board was drawn once and never again. A card that
