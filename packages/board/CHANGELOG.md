@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
+
+A column in motion and in proportion: it folds and opens in motion, and a column or its pill
+is as tall as what it holds.
 
 - New: folding a column is animated. It narrows into its pill, and a pill that opens widens
   back into the column, in `--kb-dur-base` on `--kb-ease-settle`; the columns beside it come
