@@ -240,6 +240,7 @@
 							class="kb-pill"
 							data-kb-column={column.id}
 							data-drop={over || undefined}
+							style:--kb-cards={cards.length}
 							aria-expanded="false"
 							aria-label={labels.open(column.name, cards.length)}
 							onclick={() => open(column.id)}

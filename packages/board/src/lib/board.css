@@ -34,6 +34,10 @@
 	   The most is never more than the board's height. */
 	--kb-column-min-height: 0px;
 	--kb-column-max-height: 100%;
+	/* How tall a folded column's pill is: the least, and what each of its cards adds to it, up
+	   to the column's most height. With nothing added, every pill is as tall as the next. */
+	--kb-pill-min-height: 132px;
+	--kb-pill-card-height: 0px;
 	--kb-gap: 12px;
 	--kb-card-gap: 8px;
 	--kb-radius: 12px;
@@ -228,7 +232,9 @@
 	font-size: 0.9375rem;
 }
 
-/* A folded column: a standing pill, its count on top and its name set top to bottom. */
+/* A folded column: a standing pill, its count on top and its name set top to bottom. Taller by a
+   step for each of its cards (--kb-cards, set on it), never past the column's most height or
+   the board; when its count changes, it grows or shrinks to the new height. */
 .kb-pill {
 	display: flex;
 	flex: 0 1 auto;
@@ -236,7 +242,10 @@
 	align-items: center;
 	gap: 10px;
 	width: 52px;
-	min-height: 132px;
+	min-height: min(
+		calc(var(--kb-pill-min-height) + var(--kb-cards, 0) * var(--kb-pill-card-height)),
+		100%
+	);
 	max-height: 100%;
 	padding: 14px 0 18px;
 	border: 0;
@@ -247,7 +256,8 @@
 	cursor: pointer;
 	transition:
 		box-shadow var(--kb-dur-quick) var(--kb-ease-settle),
-		scale var(--kb-dur-quick) var(--kb-ease-settle);
+		scale var(--kb-dur-quick) var(--kb-ease-settle),
+		min-height var(--kb-dur-base) var(--kb-ease-settle);
 }
 .kb-pill:hover {
 	box-shadow: inset 0 0 0 1.5px var(--kb-line);

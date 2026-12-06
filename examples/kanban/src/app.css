@@ -47,6 +47,7 @@ body {
 .plan-board .kb-root {
 	--kb-column-min-height: 240px;
 	--kb-column-max-height: 640px;
+	--kb-pill-card-height: 24px;
 }
 
 /* The controls are the app's, not the library's: plain buttons and one field. */

@@ -333,6 +333,32 @@ test('a column is as tall as its cards, between the least and the most height se
 	expect(slot.querySelector('.kb-fold-copy')).toBeNull();
 });
 
+test("a folded column's pill is taller by a step for each card, up to the most height", async () => {
+	const { editor, el, column } = await plan();
+	// With no step set, every pill is as tall as the next, whatever it holds.
+	editor.addCard({ column: 'column:done', title: 'e' });
+	await wait(20);
+	expect(column('done').getBoundingClientRect().height).toBe(132);
+	el('.kb-root').style.setProperty('--kb-pill-card-height', '20px');
+	el('.kb-root').style.setProperty('--kb-column-max-height', '300px');
+	await wait(500);
+	expect(column('done').getBoundingClientRect().height).toBe(152);
+	// To do folds with its three cards into a taller pill.
+	column('todo').querySelector<HTMLElement>('.kb-fold')!.click();
+	await wait(500);
+	expect(column('todo').getBoundingClientRect().height).toBe(192);
+	// A card more grows it by a step, and it grows to it rather than jumping.
+	editor.addCard({ column: 'column:todo', title: 'more' });
+	await wait(20);
+	expect(column('todo').getAnimations().length).toBeGreaterThan(0);
+	await wait(500);
+	expect(column('todo').getBoundingClientRect().height).toBe(212);
+	// Past the most, it grows no more.
+	for (let i = 0; i < 12; i++) editor.addCard({ column: 'column:todo', title: `more ${i}` });
+	await wait(500);
+	expect(column('todo').getBoundingClientRect().height).toBe(300);
+});
+
 test('on a board lower than the least height, a column keeps to the board', async () => {
 	const { editor, el, column } = await plan();
 	el('.kb-root').parentElement!.style.height = '150px';

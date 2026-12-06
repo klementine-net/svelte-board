@@ -16,6 +16,8 @@ it stands.
 	--kb-column-width: 280px;
 	--kb-column-min-height: 240px; /* an open column: no shorter than this */
 	--kb-column-max-height: 640px; /* and no taller (nor than the board): then its cards scroll */
+	--kb-pill-min-height: 132px; /* a folded column's pill, with no card */
+	--kb-pill-card-height: 24px; /* what each of its cards adds, up to the most height */
 	--kb-radius: 12px;
 	--kb-card-radius: 8px;
 	--kb-font: inherit;
@@ -27,6 +29,11 @@ few or none (the room is a place to drop a card), and `--kb-column-max-height` s
 growing, after which its cards scroll. Neither takes a column past the board: on a board lower
 than the least height, a column is as high as the board. Without them a column starts at its
 cards' height and stops at the board's.
+
+A folded column shows its count by its height too: its pill is `--kb-pill-min-height` tall, and
+each of its cards adds `--kb-pill-card-height`, up to the column's most height. When its count
+changes, it grows or shrinks to the new height. `--kb-pill-card-height` is 0 unless you set it:
+then every pill is as tall as the next.
 
 A column is a recess in the page and a card a surface in it. Nothing has a shadow but the card
 that is carried. There is one accent, and it marks one thing: the card in hand and where it
