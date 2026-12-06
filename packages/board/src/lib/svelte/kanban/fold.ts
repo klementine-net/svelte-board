@@ -58,9 +58,11 @@ export class Fold {
 			const slot = this.#slot(id);
 			const content = slot?.querySelector<HTMLElement>(':scope > [data-kb-column]');
 			if (!slot || !content) continue;
-			// Read where it stands now, mid-motion too, before that motion is stopped.
-			const box = slot.getBoundingClientRect();
+			// Read where it stands now, before a motion running on it is stopped: mid-motion that is
+			// the place (the size it has come to), otherwise what is in it (the place is as high as
+			// the board lets a column be).
 			const own = content.getBoundingClientRect();
+			const box = this.#running.has(slot) ? slot.getBoundingClientRect() : own;
 			const style = getComputedStyle(content);
 			this.#running.get(slot)?.cancel();
 			this.#running.delete(slot);
@@ -83,7 +85,7 @@ export class Fold {
 			const duration = ms(slot, '--kb-dur-base', 220);
 			if (duration <= 0) continue;
 			const easing = settle(slot);
-			const to = slot.getBoundingClientRect();
+			const to = content.getBoundingClientRect();
 			slot.dataset.kbFolding = '';
 			const motion = slot.animate(
 				[

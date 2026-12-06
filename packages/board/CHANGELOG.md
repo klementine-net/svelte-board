@@ -9,8 +9,8 @@
   keys, a script, someone else on the board), it looks the same; with less motion asked for,
   it changes at once.
 - New: `--kb-column-min-height` and `--kb-column-max-height`. An open column stays as tall as
-  its cards, but no shorter than the least and no taller than the most (nor than the board),
-  after which its cards scroll; room it has beyond its cards is a place to drop one. Without
+  its cards, but no shorter than the least and no taller than the most, after which its cards
+  scroll; neither takes it past the board; room it has beyond its cards is a place to drop one. Without
   them nothing changes: a column starts at its cards' height and stops at the board's.
 - Changed: each column and pill now sits in a place of its own in the row, `.kb-slot`. A rule
   that styled a column or a pill as a child of `.kb-track` (`.kb-track > .kb-column`) needs

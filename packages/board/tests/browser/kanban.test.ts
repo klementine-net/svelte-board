@@ -328,8 +328,31 @@ test('a column is as tall as its cards, between the least and the most height se
 	column('todo').querySelector<HTMLElement>('.kb-fold')!.click();
 	await wait(500);
 	expect(slot.getBoundingClientRect().width).toBe(52);
-	expect(slot.getBoundingClientRect().height).toBeLessThan(300);
+	expect(column('todo').getBoundingClientRect().height).toBeLessThan(300);
+	expect(slot.dataset.kbFolding).toBeUndefined();
 	expect(slot.querySelector('.kb-fold-copy')).toBeNull();
+});
+
+test('on a board lower than the least height, a column keeps to the board', async () => {
+	const { editor, el, column } = await plan();
+	el('.kb-root').parentElement!.style.height = '150px';
+	el('.kb-root').style.setProperty('--kb-column-min-height', '200px');
+	for (let i = 0; i < 12; i++) editor.addCard({ column: 'column:todo', title: `more ${i}` });
+	await wait(20);
+	// Nothing of a column is cut off below the board: its last card can be scrolled to.
+	const board = el('.kb-viewport').getBoundingClientRect();
+	for (const name of ['todo', 'doing']) {
+		expect(column(name).getBoundingClientRect().bottom).toBeLessThanOrEqual(board.bottom);
+	}
+	expect(column('doing').getBoundingClientRect().height).toBeLessThan(200);
+	// Folded and opened again, it comes back to the same height.
+	const before = column('todo').getBoundingClientRect().height;
+	column('todo').querySelector<HTMLElement>('.kb-fold')!.click();
+	await wait(500);
+	el('[data-kb-column="column:todo"]').click();
+	await wait(500);
+	expect(column('todo').getBoundingClientRect().height).toBe(before);
+	expect(el('[data-kb-slot="column:todo"]').dataset.kbFolding).toBeUndefined();
 });
 
 test('a card put down in a folded column leaves the keys on its pill', async () => {

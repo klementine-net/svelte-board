@@ -109,14 +109,16 @@
 	display: none;
 }
 
-/* A column's place in the row: the open column, or its pill. While one folds or opens, the
-   place changes from the one size to the other (the columns beside it come along) and clips what
-   is in it, and a copy of what it showed fades out over it (kanban/fold.ts). */
+/* A column's place in the row: the open column, or its pill. As high as the board lets a column
+   be (the column in it as high as its cards). While one folds or opens, the place changes from
+   the one size to the other (the columns beside it come along) and clips what is in it, and a
+   copy of what it showed fades out over it (kanban/fold.ts). */
 .kb-slot {
 	position: relative;
 	display: flex;
 	flex: none;
 	flex-direction: column;
+	align-self: stretch;
 	min-height: 0;
 	max-height: min(100%, var(--kb-column-max-height));
 }
@@ -131,12 +133,13 @@
 	pointer-events: none;
 }
 
-/* An open column: grows with its cards from its least height to its most (at most the board's),
-   then its body scrolls. Room it has beyond its cards is its body's: a place to drop one. */
+/* An open column: grows with its cards from its least height to its most, then its body scrolls;
+   never higher than the board, the least height included. Room it has beyond its cards is its
+   body's: a place to drop one. */
 .kb-column {
 	display: flex;
 	flex: 0 1 auto;
-	min-height: var(--kb-column-min-height);
+	min-height: min(var(--kb-column-min-height), 100%);
 	flex-direction: column;
 	width: var(--kb-column-width);
 	max-height: 100%;

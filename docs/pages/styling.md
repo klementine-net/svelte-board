@@ -24,8 +24,9 @@ it stands.
 
 An open column is as tall as its cards. `--kb-column-min-height` keeps room in one that has
 few or none (the room is a place to drop a card), and `--kb-column-max-height` stops it
-growing, after which its cards scroll. Without them a column starts at its cards' height and
-stops at the board's.
+growing, after which its cards scroll. Neither takes a column past the board: on a board lower
+than the least height, a column is as high as the board. Without them a column starts at its
+cards' height and stops at the board's.
 
 A column is a recess in the page and a card a surface in it. Nothing has a shadow but the card
 that is carried. There is one accent, and it marks one thing: the card in hand and where it
