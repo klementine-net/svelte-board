@@ -1,0 +1,8 @@
+/*
+ * The home page's board, sized as the demo's: an open column as tall as its cards from a least
+ * height, and a folded column's pill taller by a step for each of its cards.
+ */
+.home-board .kb-root {
+	--kb-column-min-height: 240px;
+	--kb-pill-card-height: 24px;
+}
