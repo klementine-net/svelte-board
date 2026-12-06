@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0
+## 0.3.0 (2026-12-07)
 
 A column in motion and in proportion: it folds and opens in motion, and a column or its pill
 is as tall as what it holds.
