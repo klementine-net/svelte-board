@@ -1,0 +1,18 @@
+/*
+ * The docs folder's TypeScript, for an editor and for ESLint (eslint.config.js). The docs site
+ * builds docs/ with its own config; the package and the example have their own.
+ */
+{
+	"compilerOptions": {
+		"strict": true,
+		"target": "esnext",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"lib": ["ESNext", "DOM", "DOM.Iterable"]
+	},
+	"include": ["docs/**/*.ts", "docs/**/*.svelte"]
+}

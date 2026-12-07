@@ -1,5 +1,5 @@
-// The ESLint config the workspace's SvelteKit packages share. A package's eslint.config.js passes its own
-// folder (for its .gitignore) and any extra ignores:
+// The ESLint config the workspace shares: its SvelteKit packages, and the root for docs/. Each
+// eslint.config.js passes its own folder (for its .gitignore) and any extra ignores:
 //   export default svelteApp(import.meta.dirname);
 import prettier from 'eslint-config-prettier';
 import path from 'node:path';
