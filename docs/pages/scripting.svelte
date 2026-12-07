@@ -24,8 +24,8 @@
 
 <p>
 	The editor has a method for everything a person does on the board, and the board uses the same
-	methods. So what you can do with the pointer and the keys, a script can do too: fill a board
-	from your data, react to a button outside it, or test your own controls without a browser.
+	methods. So what you can do with the pointer and the keys, a script can do too: fill a board from
+	your data, react to a button outside it, or test your own controls without a browser.
 </p>
 
 <!-- The board stays in view while the examples scroll under it; the paper above and below it
@@ -42,16 +42,17 @@
 <h2>Columns and cards</h2>
 <p>
 	<code>addColumn</code> and <code>addCard</code> answer the record they made. An id of your own
-	starts with <code>column:</code> or <code>card:</code>; without one, the editor makes it. Run
-	it, and the board above fills.
+	starts with <code>column:</code> or <code>card:</code>; without one, the editor makes it. Run it,
+	and the board above fills.
 </p>
 <Runner code={addCode} run={() => add(editor)} />
 
 <h2>Move a card</h2>
 <p>
-	A move is <code>pickUp</code>, then <code>carryTo</code> a place, then <code>drop</code>. A
-	place is a column and the card to stand before; without <code>before</code> it is the end of
-	the column. <code>drop</code> answers how it ended: <code>drop</code>, <code>refused</code> or
+	A move is <code>pickUp</code>, then <code>carryTo</code> a place, then <code>drop</code>. A place
+	is a column and the card to stand before; without <code>before</code> it is the end of the column.
+	<code>drop</code>
+	answers how it ended: <code>drop</code>, <code>refused</code> or
 	<code>cancel</code>.
 </p>
 <Runner code={moveCode} run={() => move(editor)} />
@@ -66,9 +67,8 @@
 
 <h2>Change cards</h2>
 <p>
-	A card's settings belong to its kind. <code>editor.setProps</code> changes them as one step;
-	here several cards change together, so the script writes to the board and marks the history
-	itself.
+	A card's settings belong to its kind. <code>editor.setProps</code> changes them as one step; here several
+	cards change together, so the script writes to the board and marks the history itself.
 </p>
 <Runner code={tickCode} run={() => tick(editor)} />
 
@@ -78,9 +78,9 @@
 
 <h2>Read the board</h2>
 <p>
-	<code>editor.board.columns()</code> and <code>editor.board.cards(column)</code> are the lists
-	in their order. The whole board is a list of plain records: this is what is saved, sent to
-	others and written to a file.
+	<code>editor.board.columns()</code> and <code>editor.board.cards(column)</code> are the lists in their
+	order. The whole board is a list of plain records: this is what is saved, sent to others and written
+	to a file.
 </p>
 <Runner code={readCode} run={() => read(editor)} />
 
@@ -90,8 +90,8 @@
 
 <h2>Listen</h2>
 <p>
-	<code>editor.store.listen</code> calls you after every change with the diff and where it came
-	from. Saving and syncing are built this way, and so is the undo history.
+	<code>editor.store.listen</code> calls you after every change with the diff and where it came from.
+	Saving and syncing are built this way, and so is the undo history.
 </p>
 <pre class="code"><code
 		>{`const stop = editor.store.listen((diff, source) => {
