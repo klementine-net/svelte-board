@@ -6,9 +6,17 @@ can be undone. Kinds of cards are plugins.
 
 ![The svelte-board demo: a folded Later pill and three columns, To do, Doing and Done. A card is being dragged from To do into Done; a line shows where it would land, and its column is ringed](docs/static/board.png)
 
+> [!WARNING]
 > **Early development.** The board works, and it is young. Its API will change between
 > releases without notice, and parts of it are little tested. Pin the version you install, and
-> check [what is not built](#what-is-not-built) before you rely on it.
+> check [what is built](FEATURES.md) before you rely on a part of it.
+
+**Documentation:** <https://docs.klementine.net/svelte-board/>, with a board to move cards on
+and examples that run. **Demo:** <https://docs.klementine.net/svelte-board/demo/>. The demo
+keeps your board in your own browser; the boards on the documentation's pages keep nothing.
+Nothing you put on a board is sent anywhere.
+
+## Install
 
 ```sh
 npm install @klementine/svelte-board @klementine/svelte-draw
@@ -36,12 +44,8 @@ are plain CSS on a few custom properties (`--kb-column`, `--kb-card`, `--kb-ink`
 engine alone (`@klementine/svelte-board/core`) is plain TypeScript that Node runs as it is.
 
 The library provides the board and the logic; the controls around it (a field that adds a card,
-undo buttons, a menu on a card) you build in your own design, on the editor. The repository's
-[example](https://github.com/klementine-net/svelte-board/tree/main/examples/kanban) has a small
-set.
-
-svelte-board is built with AI: its code, tests and documentation are written by AI coding
-agents (Claude Code), directed by its author.
+undo buttons, a menu on a card) you build in your own design, on the editor.
+[The example](examples/kanban) has a small set.
 
 ## How it is built
 
@@ -134,13 +138,48 @@ log.
   listen to, and `editor.peers` draws where the others are, but no server or connection is
   here.
 
+## Built with AI
+
+svelte-board's code, tests and documentation are written by AI coding agents (Claude Code),
+directed by the project's maintainers. How each part was checked is listed at the end of
+[FEATURES.md](FEATURES.md).
+
+## This repository
+
+| Folder            | What                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `packages/board`  | the library, `@klementine/svelte-board`: the engine and its Svelte layer. Start there                 |
+| `examples/kanban` | the demo: a small planner kept in the browser, with a field that adds a card and undo buttons to copy |
+| `docs`            | the documentation: its pages, live boards and examples that run, shown at docs.klementine.net         |
+
+How it is built, a kind of card of your own and what is not built, as npm shows them:
+[`packages/board/README.md`](packages/board/README.md).
+
+## Develop
+
+Node 24 and pnpm 11. Everything in this repository installs from npm.
+
+```sh
+pnpm install
+pnpm dev      # the demo, on http://localhost:5197
+pnpm check && pnpm test && pnpm lint
+pnpm test:ssr      # the board rendered under Node, as a server does
+pnpm test:browser  # the Svelte layer, in the Chrome installed on the machine
+```
+
+The demo uses the library as it ships: built, in `packages/board/dist`. `pnpm dev`, `check`,
+`test:browser` and `lint` build it first, and `pnpm dev` rebuilds it on every change.
+
+The documentation is the folder `docs/`: its pages, the examples that run in them and a
+manifest, by the standard of [docs.klementine.net](https://docs.klementine.net). That site
+builds and shows them, with the demo, from the package as it is on npm.
+
 ## Credits
 
 The board's look and the way it behaves under a pointer and the keys come from Klementine's
 own board, which is drawn after Fizzy by 37signals. The store, the history and the signals are
 [svelte-draw](https://github.com/klementine-net/svelte-draw)'s.
 
-## Working on it
+## Licence
 
-`pnpm install`, then `pnpm dev` for the example. `pnpm check`, `pnpm test` (the engine, under Node), `pnpm test:browser` (the Svelte layer, in
-the Chrome installed on the machine), `pnpm lint`. Node 24, pnpm 11.
+[MIT](LICENSE). Use it, change it, ship it; keep the copyright notice.

@@ -8,7 +8,10 @@ can be undone. Kinds of cards are plugins.
 
 > **Early development.** The board works, and it is young. Its API will change between
 > releases without notice, and parts of it are little tested. Pin the version you install, and
-> check [what is not built](#what-is-not-built) before you rely on it.
+> check [what is built](https://docs.klementine.net/svelte-board/docs/features/) before you
+> rely on a part of it.
+
+Documentation, with a board to move cards on: <https://docs.klementine.net/svelte-board/>.
 
 ```sh
 npm install @klementine/svelte-board @klementine/svelte-draw
@@ -39,9 +42,6 @@ The library provides the board and the logic; the controls around it (a field th
 undo buttons, a menu on a card) you build in your own design, on the editor. The repository's
 [example](https://github.com/klementine-net/svelte-board/tree/main/examples/kanban) has a small
 set.
-
-svelte-board is built with AI: its code, tests and documentation are written by AI coding
-agents (Claude Code), directed by its author.
 
 ## How it is built
 
@@ -79,6 +79,16 @@ The core in five ideas:
 What is carried, and what was last said about it, are signals on the editor (`carrying`,
 `said`, `focus`): `.get()` in a template is reactive. `Kanban` puts `said` into words for a
 screen reader, from `labels`; pass your own for another language.
+
+Where other people are is your app's to know (its presence, over its own connection). Tell the
+editor, and the board rings each one's card in their colour, with their name on a flag:
+
+```ts
+editor.peers.set([{ id: 'ada', card: 'card:write', color: '#2e9455', label: 'Ada' }]);
+```
+
+The flag fades a moment after they move; `writing: true` keeps it while they type. `wash` sets
+the flag's ground when a mix of `color` is not what you want.
 
 ## A kind of card
 
@@ -119,18 +129,18 @@ log.
 - Limits as a setting: a limit is the app's `allow`. A column has no groups inside it, on
   purpose: a board is columns and cards.
 - Dragging a column to reorder it on screen (`editor.moveColumn` does it from code).
-- Motion when a column folds or opens, and when the other cards make room.
-- Several cards carried at once, and anything shared live: the store announces every change
-  for a sync to listen to, but no sync is here.
-- A documentation site.
+- Motion when the other cards make room for a card.
+- Several cards carried at once, and a sync: the store announces every change for one to
+  listen to, and `editor.peers` draws where the others are, but no server or connection is
+  here.
+
+## Built with AI
+
+svelte-board's code, tests and documentation are written by AI coding agents (Claude Code),
+directed by the project's maintainers.
 
 ## Credits
 
 The board's look and the way it behaves under a pointer and the keys come from Klementine's
 own board, which is drawn after Fizzy by 37signals. The store, the history and the signals are
 [svelte-draw](https://github.com/klementine-net/svelte-draw)'s.
-
-## Working on it
-
-`pnpm install`, then `pnpm dev` for the example. `pnpm check`, `pnpm test` (the engine, under Node), `pnpm test:browser` (the Svelte layer, in
-the Chrome installed on the machine), `pnpm lint`. Node 24, pnpm 11.
