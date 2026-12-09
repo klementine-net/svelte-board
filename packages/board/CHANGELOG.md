@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
+
+Sized for touch, as klementine.ui is now.
 
 - Changed: the caret that folds a column is 44px to touch, as a button on its own should be;
   it is still drawn at 36px, so nothing moves.
