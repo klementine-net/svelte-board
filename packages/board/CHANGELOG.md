@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Changed: the caret that folds a column is 44px to touch, as a button on its own should be;
+  it is still drawn at 36px, so nothing moves.
+
 ## 0.3.0 (2026-12-07)
 
 A column in motion and in proportion: it folds and opens in motion, and a column or its pill

@@ -381,6 +381,18 @@ test('on a board lower than the least height, a column keeps to the board', asyn
 	expect(el('[data-kb-slot="column:todo"]').dataset.kbFolding).toBeUndefined();
 });
 
+test('the caret that folds a column is 44px to touch, though drawn at 36px', async () => {
+	const { column } = await plan();
+	const fold = column('todo').querySelector<HTMLElement>('.kb-fold')!;
+	const box = fold.getBoundingClientRect();
+	expect(box.width).toBe(36);
+	// 3px past its drawn edge, beside it and above it, a press still finds it.
+	const beside = document.elementFromPoint(box.left - 3, box.top + box.height / 2);
+	const above = document.elementFromPoint(box.left + box.width / 2, box.top - 3);
+	expect(beside?.closest('.kb-fold')).toBe(fold);
+	expect(above?.closest('.kb-fold')).toBe(fold);
+});
+
 test('a card put down in a folded column leaves the keys on its pill', async () => {
 	const { editor, card, column, key } = await plan();
 	card('d').focus();

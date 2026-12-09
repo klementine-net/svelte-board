@@ -181,7 +181,9 @@
 	font-weight: 500;
 	font-variant-numeric: tabular-nums;
 }
+/* The caret that folds a column: quiet, 36px drawn and 44px to touch. */
 .kb-fold {
+	position: relative;
 	display: grid;
 	flex: none;
 	place-items: center;
@@ -195,6 +197,11 @@
 	color: var(--kb-ink-2);
 	cursor: pointer;
 	transition: background-color var(--kb-dur-quick) var(--kb-ease-settle);
+}
+.kb-fold::after {
+	content: '';
+	position: absolute;
+	inset: -4px;
 }
 .kb-fold:hover {
 	background: var(--kb-hover);
