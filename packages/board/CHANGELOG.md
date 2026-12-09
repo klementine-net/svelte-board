@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1
+## 0.3.1 (2026-12-09)
 
 Sized for touch, as klementine.ui is now.
 
